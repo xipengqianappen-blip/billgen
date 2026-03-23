@@ -129,9 +129,7 @@ def add_bill_item(bill_no, description, quantity, unit_price):
         print(f"❌ 账单 '{bill_no}' 不存在。")
         return
 
-    # BUG 1: amount 计算错误，用了加法而不是乘法
-    # 正确应为: amount = quantity * unit_price
-    amount = quantity + unit_price
+    amount = quantity * unit_price
 
     conn = get_connection()
     conn.execute(
@@ -158,6 +156,4 @@ def get_bill_items(bill_no):
 
 def get_bill_total(bill_no):
     items = get_bill_items(bill_no)
-    # BUG 2: 合计金额应累加 item["amount"]，但这里累加的是 unit_price
-    # 导致含多条目的账单合计金额计算错误
-    return sum(item["unit_price"] for item in items)
+    return sum(item["amount"] for item in items)

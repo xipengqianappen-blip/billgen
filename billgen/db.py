@@ -54,6 +54,12 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_items_bill    ON bill_items(bill_id);
     """)
 
+    cur.executescript("""
+        DELETE FROM bill_items;
+        DELETE FROM bills;
+        DELETE FROM clients;
+    """)
+
     conn.commit()
     conn.close()
     print("✅ 数据库初始化完成。")

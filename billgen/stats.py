@@ -53,22 +53,18 @@ def receivables_by_client():
 def monthly_income_summary(year=None):
     """
     按月统计已付款账单收款金额。
-
-    BUG 4: 查询条件用的是 created_at（创建时间）而不是 issue_date（开票日期），
-    导致跨月创建的账单被归入错误的月份。
-    正确应使用 strftime('%Y-%m', b.issue_date) 分组。
     """
     if year is None:
         year = datetime.now().year
 
     conn = get_connection()
     rows = conn.execute("""
-        SELECT strftime('%Y-%m', b.created_at) AS month,
+        SELECT strftime('%Y-%m', b.issue_date) AS month,
                COUNT(*) AS count,
                b.bill_no
         FROM bills b
         WHERE b.status = 'paid'
-          AND strftime('%Y', b.created_at) = ?
+          AND strftime('%Y', b.issue_date) = ?
         GROUP BY month
         ORDER BY month
     """, (str(year),)).fetchall()
@@ -82,7 +78,6 @@ def monthly_income_summary(year=None):
     print("─" * 35)
     for r in rows:
         r = dict(r)
-        # 此处需要逐张账单累加（因 GROUP BY 后仍需获取每张金额）
         bills_in_month = list_bills(status="paid")
         month_total = sum(
             get_bill_total(b["bill_no"])
