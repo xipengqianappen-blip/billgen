@@ -141,11 +141,9 @@ def export_bill_docx(bill_no):
     total_row = item_table.rows[-1]
     _set_cell_bg(total_row.cells[0], "E8F4FD")
 
-    # BUG 3: 合并单元格范围写反，应为 merge(cells[0], cells[3])
-    # 这里写成了 cells[1].merge(cells[0])，会抛出异常或合并方向错误
-    total_row.cells[1].merge(total_row.cells[0])
-    total_row.cells[2].merge(total_row.cells[1])
-    total_row.cells[3].merge(total_row.cells[2])
+    total_row.cells[0].merge(total_row.cells[1])
+    total_row.cells[0].merge(total_row.cells[2])
+    total_row.cells[0].merge(total_row.cells[3])
 
     _set_cell_font(total_row.cells[0], "合   计", bold=True, size=10,
                    align=WD_ALIGN_PARAGRAPH.RIGHT)
