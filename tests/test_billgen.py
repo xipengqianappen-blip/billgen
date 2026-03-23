@@ -8,14 +8,9 @@ import sys
 import tempfile
 import unittest
 
-# 重定向数据库到临时文件
-_tmp_dir = tempfile.mkdtemp()
-
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import billgen.db as _db_mod
-_db_mod.DB_PATH = os.path.join(_tmp_dir, "test.db")
-
 from billgen import (
     init_db,
     create_client, list_clients, get_client_by_name,
@@ -27,6 +22,9 @@ from billgen import (
 class TestClients(unittest.TestCase):
 
     def setUp(self):
+        # 每个测试使用独立的数据库
+        _tmp_dir = tempfile.mkdtemp()
+        _db_mod.DB_PATH = os.path.join(_tmp_dir, "test.db")
         init_db()
 
     def test_create_and_get_client(self):
@@ -53,6 +51,9 @@ class TestClients(unittest.TestCase):
 class TestBills(unittest.TestCase):
 
     def setUp(self):
+        # 每个测试使用独立的数据库
+        _tmp_dir = tempfile.mkdtemp()
+        _db_mod.DB_PATH = os.path.join(_tmp_dir, "test.db")
         init_db()
         create_client("账单测试客户", "bill@test.com")
 
@@ -88,6 +89,9 @@ class TestBills(unittest.TestCase):
 class TestBillItems(unittest.TestCase):
 
     def setUp(self):
+        # 每个测试使用独立的数据库
+        _tmp_dir = tempfile.mkdtemp()
+        _db_mod.DB_PATH = os.path.join(_tmp_dir, "test.db")
         init_db()
         create_client("条目测试客户")
         create_bill("条目测试客户", "ITEM-001", "2025-03-01", "2025-03-31")
@@ -132,6 +136,9 @@ class TestBillItems(unittest.TestCase):
 class TestExport(unittest.TestCase):
 
     def setUp(self):
+        # 每个测试使用独立的数据库
+        _tmp_dir = tempfile.mkdtemp()
+        _db_mod.DB_PATH = os.path.join(_tmp_dir, "test.db")
         init_db()
         create_client("导出测试客户", "export@test.com", "上海市浦东新区")
         create_bill("导出测试客户", "EXPORT-001", "2025-03-01", "2025-03-31", "测试导出")

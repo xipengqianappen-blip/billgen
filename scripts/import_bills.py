@@ -24,9 +24,7 @@ def import_from_csv(filepath):
     init_db()
     success, failed = 0, 0
 
-    # BUG 5: 未指定编码，中文 CSV 可能乱码或报 UnicodeDecodeError
-    # 应改为 open(filepath, newline="", encoding="utf-8-sig")
-    with open(filepath, newline="") as f:
+    with open(filepath, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for i, row in enumerate(reader, start=2):
             try:
